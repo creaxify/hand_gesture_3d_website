@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creaxify | Digital Marketing Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+            "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/+esm"
+        }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <script>
+        // Timeout to check if App loaded
+        setTimeout(() => {
+            const loading = document.getElementById('loading');
+            if (loading && loading.innerText.includes('Initializing')) {
+                loading.innerText = "Error: App timed out. \nCheck console (F12) for network errors.\nAre you running a server?";
+                loading.style.color = "red";
+            }
+        }, 8000);
+    </script>
+</head>
+
+<body>
+    <div id="loading">Initializing Neural Core...</div>
+
+    <!-- Background Canvas -->
+    <canvas id="canvas"></canvas>
+    <video id="webcam" autoplay playsinline></video>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">CREAXIFY</div>
+        <div class="links">
+            <a href="#services">Services</a>
+            <a href="#strategy">Strategy</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section id="hero">
+            <div class="content">
+                <h1>Marketing <br> Beyond Limits</h1>
+                <p>We craft digital experiences that defy gravity. Control the universe with your hands.</p>
+                <div class="hand-hint">
+                    <span>👋 Wave to interact</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="card">
+                <h2>01. SEO</h2>
+                <p>Dominate search results with our data-driven organic strategies that orbit around your user's intent.
+                </p>
+            </div>
+            <div class="card">
+                <h2>02. Social</h2>
+                <p>Engage your audience with stellar content that creates gravitational pull across all platforms.</p>
+            </div>
+            <div class="card">
+                <h2>03. PPC</h2>
+                <p>Precision targeting that ensures every ad dollar propels your ROI to new heights.</p>
+            </div>
+        </section>
+
+        <section id="strategy">
+            <div class="big-card">
+                <h2>The Nebula Strategy</h2>
+                <p>We don't just launch campaigns; we engineer ecosystems. Our proprietary constellation mapping
+                    connects your brand with the right audience at the perfect moment.</p>
+                <button>Explore Our Process</button>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="content">
+                <h2>Ready to Launch?</h2>
+                <p>Let's build something out of this world.</p>
+                <form onsubmit="event.preventDefault(); alert('Transmission Sent!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Start Mission</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            style="margin-top: 100px; padding: 40px; text-align: center; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 20px;">
+                <div>
+                    <h4 style="color: #ff6030; margin-bottom: 10px;">Instagram</h4>
+                    <span style="opacity: 0.8;">@creaxify</span>
+                </div>
+                <div>
+                    <h4 style="color: #ff6030; margin-bottom: 10px;">WhatsApp</h4>
+                    <span style="opacity: 0.8;">+91 9400307720</span>
+                </div>
+                <div>
+                    <h4 style="color: #ff6030; margin-bottom: 10px;">Email</h4>
+                    <span style="opacity: 0.8;">info@creaxify.com</span>
+                </div>
+            </div>
+            <div style="opacity: 0.5; font-size: 14px;">
+                &copy; 2024 Creaxify. All rights reserved.
+            </div>
+        </footer>
+
+        <!-- Controls (Hidden/Minimized for Agency look) -->
+        <div id="ui-container">
+            <div class="panel minimal">
+                <div class="control-group">
+                    <label>Galaxy Color</label>
+                    <input type="color" id="color-picker" value="#ff6030">
+                </div>
+                <div id="stats-display" style="opacity:0.5; font-size:10px;">FPS: 60</div>
+            </div>
+            <div id="error-log"></div>
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

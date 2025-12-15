@@ -1,0 +1,273 @@
+:root {
+    --glass-bg: rgba(10, 10, 15, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent: #ff6030;
+    --text: #ffffff;
+    --font: 'Outfit', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    font-family: var(--font);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Background Galaxy */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+
+#webcam {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 150px;
+    height: auto;
+    border-radius: 12px;
+    opacity: 0.3;
+    /* Subtle */
+    z-index: 100;
+    transform: scaleX(-1);
+    border: 1px solid var(--glass-border);
+    transition: opacity 0.3s;
+}
+
+#webcam:hover {
+    opacity: 0.8;
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 50;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 20px;
+}
+
+.links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    margin-left: 32px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.links a:hover {
+    color: var(--accent);
+}
+
+/* Sections */
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10vw;
+    box-sizing: border-box;
+}
+
+#hero h1 {
+    font-size: 5rem;
+    line-height: 1;
+    margin: 0 0 24px 0;
+    background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    max-width: 500px;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+.hand-hint {
+    margin-top: 40px;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    display: inline-block;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Services */
+#services {
+    flex-direction: row;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 250px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.card p {
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* Strategy */
+.big-card {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 60px;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.big-card h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Contact */
+#contact {
+    text-align: center;
+    align-items: center;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+input {
+    padding: 16px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: inherit;
+    width: 300px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* UI Panel Minimal */
+#ui-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 50;
+}
+
+.panel.minimal {
+    padding: 12px;
+    background: var(--glass-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    width: 200px;
+}
+
+.panel.minimal label {
+    font-size: 10px;
+}
+
+.panel.minimal input[type="color"] {
+    border: none;
+    height: 20px;
+    width: 100%;
+}
+
+#loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    z-index: 200;
+    pointer-events: none;
+    transition: opacity 1s;
+}
+
+#error-log {
+    background: rgba(0, 0, 0, 0.8);
+    color: #ff3333;
+    font-family: monospace;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    display: none;
+    max-width: 300px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
